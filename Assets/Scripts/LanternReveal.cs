@@ -14,14 +14,14 @@ public class LanternReveal : MonoBehaviour
         if (hiddenTextMaterial == null) return;
 
         // Enviamos posición y dirección hacia adelante (eje Z azul)
-        hiddenTextMaterial.SetVector("lightPos", transform.position);
-        hiddenTextMaterial.SetVector("lightDir", transform.forward);
+        hiddenTextMaterial.SetVector("_lightPos", transform.position);
+        hiddenTextMaterial.SetVector("_lightDir", transform.forward);
 
         // Si asignaste una luz real de Unity, copiamos sus valores automáticamente
         if (spotLight != null && spotLight.type == LightType.Spot)
         {
-            hiddenTextMaterial.SetFloat("lightAngle", spotLight.spotAngle);
-            hiddenTextMaterial.SetFloat("lightRange", spotLight.range);
+            hiddenTextMaterial.SetFloat("_lightAngle", spotLight.spotAngle);
+            hiddenTextMaterial.SetFloat("_lightRange", spotLight.range);
         }
     }
 }
